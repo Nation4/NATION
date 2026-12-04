@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[NAMA WEBSITEMU] - Belajar Koding Gratis dari Nol</title>
+  <meta name="description" content="Belajar bikin website dari nol, gratis, dengan bahasa santai. Cocok buat pelajar SMP, SMA, dan pemula.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    // Pasang tema tersimpan sebelum halaman tampil supaya tidak berkedip
+    (function () {
+      try {
+        var tersimpan = localStorage.getItem("tema");
+        if (tersimpan === "light" || tersimpan === "dark") {
+          document.documentElement.setAttribute("data-theme", tersimpan);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root,
+    :root[data-theme="dark"] {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --border: #334155;
+      --accent: #38BDF8;
+      --on-accent: #0F172A;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --editor-bg: #0B1220;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --accent: #0284C7;
+      --on-accent: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --editor-bg: #F1F5F9;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--accent); color: var(--on-accent);
+      display: grid; place-items: center;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-weight: 500; font-size: 0.9rem;
+    }
+    .nav-right { display: flex; align-items: center; gap: 4px; }
+    .nav-link {
+      padding: 8px 12px; border-radius: 8px;
+      font-weight: 500; font-size: 0.95rem; color: var(--muted);
+    }
+    .nav-link:hover { color: var(--text); }
+    .nav-link[aria-current="page"] { color: var(--accent); font-weight: 700; }
+    .theme-btn {
+      margin-left: 6px;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border);
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .theme-btn svg { width: 20px; height: 20px; }
+    .icon-sun { display: none; }
+    :root[data-theme="dark"] .icon-sun { display: block; }
+    :root[data-theme="dark"] .icon-moon { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 28px; }
+    .hero-grid { display: grid; gap: 36px; align-items: center; }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 1.12; letter-spacing: -0.025em; font-weight: 800;
+    }
+    .hero p.sub {
+      margin: 0 0 28px; max-width: 46ch;
+      color: var(--muted); font-size: 1.08rem;
+    }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 12px;
+      font-weight: 700; font-size: 1rem; cursor: pointer; border: 0;
+      background: var(--accent); color: var(--on-accent);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .hero-note { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+
+    /* ---------- Mini Live Demo ---------- */
+    .demo {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; box-shadow: var(--shadow); overflow: hidden;
+    }
+    .demo-head {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+    }
+    .demo-head h2 { margin: 0; font-size: 1.05rem; }
+    .demo-head p { margin: 2px 0 0; font-size: 0.88rem; color: var(--muted); }
+    .editor {
+      display: block; width: 100%; height: 168px; resize: vertical;
+      margin: 0; padding: 14px 18px;
+      background: var(--editor-bg); color: var(--text);
+      border: 0; border-bottom: 1px solid var(--border);
+      font-family: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+      font-size: 0.9rem; line-height: 1.7; tab-size: 2;
+    }
+    .editor:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 0; }
+    .preview-label {
+      padding: 10px 18px; font-size: 0.85rem; font-weight: 700; color: var(--muted);
+    }
+    .preview {
+      display: block; width: 100%; height: 170px; border: 0;
+      background: #FFFFFF;
+    }
+    .demo-foot {
+      display: flex; justify-content: flex-end;
+      padding: 10px 18px; border-top: 1px solid var(--border);
+    }
+    .link-btn {
+      background: none; border: 0; color: var(--accent);
+      font: inherit; font-weight: 700; font-size: 0.9rem; cursor: pointer; padding: 4px 6px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    /* ---------- Tantangan Harian ---------- */
+    .challenge {
+      margin: 44px 0 0;
+      display: grid; gap: 18px; align-items: center;
+      padding: 26px 24px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+    }
+    .challenge h2 { margin: 0 0 6px; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .challenge p { margin: 0; color: var(--muted); max-width: 56ch; }
+    .challenge .btn { justify-self: start; }
+
+    /* ---------- Keunggulan ---------- */
+    .features { padding: 56px 0 24px; }
+    .features > h2 {
+      margin: 0 0 8px; font-size: clamp(1.5rem, 4.5vw, 2rem);
+      letter-spacing: -0.02em;
+    }
+    .features > p { margin: 0 0 28px; color: var(--muted); }
+    .cards { display: grid; gap: 16px; }
+    .card {
+      padding: 24px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .card .ic {
+      width: 44px; height: 44px; border-radius: 12px; margin-bottom: 16px;
+      display: grid; place-items: center;
+      background: var(--bg); color: var(--accent); border: 1px solid var(--border);
+    }
+    .card .ic svg { width: 24px; height: 24px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 56px; padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted); font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between;
+    }
+
+    /* ---------- Layar lebih besar ---------- */
+    @media (min-width: 720px) {
+      .wrap { padding: 0 32px; }
+      .hero { padding: 76px 0 36px; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .challenge { grid-template-columns: 1fr auto; padding: 30px 34px; }
+      .challenge .btn { justify-self: end; }
+    }
+    @media (min-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 56px; }
+    }
+    @media (max-width: 380px) {
+      .brand span.nama { font-size: 0.95rem; }
+      .nav-link { padding: 8px 8px; font-size: 0.9rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="[NAMA WEBSITEMU] - ke Beranda">
+        <div class="brand-mark" aria-hidden="true">&lt;/&gt;</div>
+        <span class="nama">[NAMA WEBSITEMU]</span>
+      </a>
+      <nav class="nav-right" aria-label="Menu utama">
+        <a href="index.html" class="nav-link" aria-current="page">Beranda</a>
+        <a href="kurikulum.html" class="nav-link">Kurikulum</a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Ganti ke Light Mode" title="Ganti tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero + Mini Live Demo ===== -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Bikin website sendiri dari nol, gratis, dan nggak ribet.</h1>
+          <p class="sub">Belajar HTML dan CSS pelan-pelan dengan bahasa santai. Nggak perlu pengalaman, nggak perlu laptop mahal, cukup penasaran.</p>
+          <a href="kurikulum.html" class="btn">Mulai Belajar Sekarang</a>
+          <p class="hero-note">Gratis selamanya. Cocok buat anak SMP, SMA, dan pemula.</p>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="demo-head">
+            <h2>Mini Live Demo</h2>
+            <p>Coba ubah kodenya di bawah, hasilnya langsung berubah!</p>
+          </div>
+          <label for="editor" class="sr-only" style="position:absolute;left:-9999px;">Editor kode HTML dan CSS</label>
+          <textarea id="editor" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="petunjukEditor"></textarea>
+          <div class="preview-label" id="petunjukEditor">Hasilnya:</div>
+          <iframe id="preview" class="preview" title="Pratinjau hasil kode" sandbox="allow-scripts"></iframe>
+          <div class="demo-foot">
+            <button type="button" class="link-btn" id="resetBtn">Kembalikan kode awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Banner Tantangan Harian ===== -->
+    <div class="wrap">
+      <section class="challenge" aria-labelledby="judulTantangan">
+        <div>
+          <h2 id="judulTantangan">Tantangan Harian</h2>
+          <p>Satu soal kecil setiap hari buat ngasah skill kodingmu. Cuma butuh beberapa menit, tapi kalau rutin, hasilnya kerasa banget.</p>
+        </div>
+        <a href="modul.html?mode=tantangan" class="btn">Kerjakan Tantangan</a>
+      </section>
+    </div>
+
+    <!-- ===== Keunggulan ===== -->
+    <section class="features">
+      <div class="wrap">
+        <h2>Kenapa belajar di sini?</h2>
+        <p>Dibuat khusus buat kamu yang baru mau mulai.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 12v8H4v-8"></path>
+                <path d="M2 7h20v5H2z"></path>
+                <path d="M12 22V7"></path>
+                <path d="M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            </div>
+            <h3>100% gratis</h3>
+            <p>Semua materi bisa kamu buka tanpa bayar dan tanpa daftar akun. Tinggal buka, langsung belajar.</p>
+          </article>
+
+          <article class="card">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Langsung praktik</h3>
+            <p>Nggak cuma baca teori. Kamu ngetik kode, lihat hasilnya saat itu juga, dan belajar dari situ.</p>
+          </article>
+
+          <article class="card">
+            <div class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"></path>
+                <path d="M7 15l4-4 3 3 5-6"></path>
+              </svg>
+            </div>
+            <h3>Step by step dari nol</h3>
+            <p>Materi disusun berurutan dengan bahasa yang gampang. Nggak ada istilah yang dilewatin begitu aja.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>&copy; <span id="tahun">2026</span> [NAMA WEBSITEMU]. Dibuat buat pelajar Indonesia yang mau belajar koding.</span>
+      <span>Belajar dikit-dikit, lama-lama jago.</span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Ganti tema ----------
+    (function () {
+      var root = document.documentElement;
+      var tombol = document.getElementById("themeBtn");
+
+      function perbaruiLabel() {
+        var gelap = root.getAttribute("data-theme") !== "light";
+        tombol.setAttribute("aria-label", gelap ? "Ganti ke Light Mode" : "Ganti ke Dark Mode");
+      }
+
+      tombol.addEventListener("click", function () {
+        var baru = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+        root.setAttribute("data-theme", baru);
+        try { localStorage.setItem("tema", baru); } catch (e) {}
+        perbaruiLabel();
+      });
+
+      perbaruiLabel();
+      document.getElementById("tahun").textContent = new Date().getFullYear();
+    })();
+
+    // ---------- Mini Live Demo ----------
+    (function () {
+      var editor = document.getElementById("editor");
+      var preview = document.getElementById("preview");
+      var resetBtn = document.getElementById("resetBtn");
+
+      var kodeAwal = [
+        "<h1>Halo, dunia!</h1>",
+        "<p>Aku lagi belajar koding.</p>",
+        "<style>",
+        "  h1 { color: tomato; }",
+        "  p { font-size: 22px; }",
+        "</style>"
+      ].join("\n");
+
+      var timer = null;
+
+      function tampilkan() {
+        var dasar = "<!DOCTYPE html><html><head><meta charset=\"UTF-8\">" +
+          "<style>body{margin:0;padding:14px 18px;font-family:Arial,Helvetica,sans-serif;" +
+          "background:#ffffff;color:#1e293b;}</style></head><body>";
+        preview.srcdoc = dasar + editor.value + "</body></html>";
+      }
+
+      editor.value = kodeAwal;
+      tampilkan();
+
+      editor.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(tampilkan, 150);
+      });
+
+      // Tombol Tab menyisipkan 2 spasi, bukan pindah fokus
+      editor.addEventListener("keydown", function (e) {
+        if (e.key === "Tab" && !e.shiftKey) {
+          e.preventDefault();
+          var s = editor.selectionStart;
+          var akhir = editor.selectionEnd;
+          editor.value = editor.value.substring(0, s) + "  " + editor.value.substring(akhir);
+          editor.selectionStart = editor.selectionEnd = s + 2;
+          editor.dispatchEvent(new Event("input"));
+        }
+      });
+
+      resetBtn.addEventListener("click", function () {
+        editor.value = kodeAwal;
+        tampilkan();
+        editor.focus();
+      });
+    })();
+  </script>
+</body>
+  </html>
