@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyek Kanvas — NATION CODE</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Header Daftar Proyek & Tombol + */
+    .proyek-toolbar-atas {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-tambah-proyek {
+      background: linear-gradient(135deg, var(--hijau), var(--biru));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(4, 170, 109, 0.25);
+    }
+
+    .btn-tambah-proyek .ikon-plus {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Kartu Item Proyek */
+    .kartu-proyek-item {
+      background: var(--bg);
+      border: 1px solid var(--garis);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .kartu-proyek-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .kartu-proyek-top h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      color: var(--teks);
+    }
+
+    .tag-kategori-proyek {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-sekunder);
+      color: var(--biru);
+      border: 1px solid var(--garis);
+      white-space: nowrap;
+    }
+
+    .deskripsi-proyek-teks {
+      font-size: 0.82rem;
+      color: var(--teks-sekunder);
+      margin: 4px 0 10px;
+      line-height: 1.4;
+    }
+
+    .meta-proyek-bawah {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--garis);
+    }
+
+    .waktu-proyek {
+      font-size: 0.74rem;
+      color: var(--teks-sekunder);
+    }
+
+    .grup-aksi-kartu {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-mini-proyek {
+      border: 1px solid var(--garis);
+      background: var(--bg-sekunder);
+      color: var(--teks);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-buka {
+      background: var(--hijau);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-mini-hapus {
+      color: #dc2626;
+    }
+
+    .kotak-kosong-proyek {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1.5px dashed var(--garis);
+      border-radius: 14px;
+      color: var(--teks-sekunder);
+    }
+
+    /* Modal Form Tambah / Edit Detail Proyek */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-overlay.aktif {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg);
+      color: var(--teks);
+      border: 1px solid var(--garis);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .btn-tutup-modal {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      color: var(--teks-sekunder);
+      cursor: pointer;
+    }
+
+    .field-modal {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 11px;
+    }
+
+    .field-modal label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teks-sekunder);
+    }
+
+    .field-modal input,
+    .field-modal select,
+    .field-modal textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--garis);
+      background: var(--bg-sekunder);
+      color: var(--teks);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .modal-footer-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-footer-btns button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Ruang Kerja Kanvas Editor */
+    .kanvas-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn-kembali-proyek {
+      background: var(--bg-sekunder);
+      color: var(--teks);
+      border: 1px solid var(--garis);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-autosave {
+      font-size: 0.74rem;
+      color: var(--hijau);
+      font-weight: 700;
+    }
+
+    .tab-kode-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tab-kode-btn {
+      flex: 1;
+      padding: 9px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--garis);
+      background: var(--bg-sekunder);
+      color: var(--teks-sekunder);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .tab-kode-btn.aktif {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .editor-kanvas-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 230px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      resize: vertical;
+      tab-size: 2;
+    }
+
+    .toolbar-aksi-kanvas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin: 10px 0;
+    }
+
+    .btn-kanvas {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-weight: 700;
+      font-size: 0.81rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-kanvas-run {
+      grid-column: 1 / -1;
+      background: var(--hijau);
+      color: #ffffff;
+      font-size: 0.88rem;
+    }
+
+    .btn-kanvas-salin {
+      background: var(--bg-sekunder);
+      color: var(--teks);
+      border: 1px solid var(--garis);
+    }
+
+    .btn-kanvas-download {
+      background: var(--biru);
+      color: #ffffff;
+    }
+
+    .frame-preview-kanvas {
+      width: 100%;
+      height: 230px;
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+
+    .console-kanvas-box {
+      margin-top: 10px;
+      background: #0b1120;
+      color: #38bdf8;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .console-kanvas-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER LENGKUNG SINKRON -->
+  <header class="app-header" style="padding-bottom: 48px;">
+    <div class="header-dalam">
+      <div class="aksi-kanan-atas">
+        <span id="teks-sapaan" class="sapaan-kecil">Halo, Pelajar Koding</span>
+        <div class="grup-ikon-atas">
+          <button type="button" id="ikon-tema-atas" class="btn-ikon-atas" onclick="toggleTemaCepat()" title="Ganti Mode Gelap/Terang"></button>
+          <button type="button" class="btn-ikon-atas btn-ikon-setting" onclick="bukaPengaturan()" title="Pengaturan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="judul-tengah-wrap">
+        <h1 class="judul-utama-app">PROYEK <span>KANVAS</span></h1>
+        <div class="ticker-wrap">
+          <div class="ticker-gerak">
+            Kanvas Kode Bebas &nbsp;•&nbsp; HTML, CSS &amp; JavaScript &nbsp;•&nbsp; Live Preview &amp; Console &nbsp;•&nbsp; Salin &amp; Unduh Proyek &nbsp;•&nbsp;
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wadah-app" style="margin-top: -28px;">
+
+    <!-- TAMPILAN 1: DAFTAR PROYEK -->
+    <section id="view-daftar-proyek" class="kartu-seksi">
+      <div class="proyek-toolbar-atas">
+        <div>
+          <h2 class="seksi-judul" style="margin:0;">Kanvas Proyek Saya</h2>
+          <p style="margin:2px 0 0; font-size:0.78rem; color:var(--teks-sekunder);">Buat eksperimen web dari kanvas kosong</p>
+        </div>
+        <button type="button" class="btn-tambah-proyek" onclick="bukaModalProyekBaru()">
+          <span class="ikon-plus">+</span> Proyek
+        </button>
+      </div>
+
+      <div id="wadah-list-proyek"></div>
+    </section>
+
+    <!-- TAMPILAN 2: WORKSPACE KANVAS EDITOR -->
+    <section id="view-kanvas-editor" class="kartu-seksi" style="display:none;">
+      <div class="kanvas-header-bar">
+        <button type="button" class="btn-kembali-proyek" onclick="kembaliKeDaftarProyek()">&larr; Daftar Proyek</button>
+        <span id="status-autosave" class="status-autosave">✓ Tersimpan</span>
+        <button type="button" class="btn-kembali-proyek" onclick="bukaModalEditDetail()">✏️ Detail</button>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <h2 id="judul-proyek-aktif" style="margin:0; font-size:1.05rem;">Nama Proyek</h2>
+          <span id="kategori-proyek-aktif" class="tag-kategori-proyek">HTML + CSS + JS</span>
+        </div>
+        <p id="deskripsi-proyek-aktif" style="margin:3px 0 0; font-size:0.8rem; color:var(--teks-sekunder);"></p>
+      </div>
+
+      <!-- TAB FILE -->
+      <div class="tab-kode-bar">
+        <button type="button" id="tab-btn-html" class="tab-kode-btn aktif" onclick="gantiTabKanvas('html')">index.html</button>
+        <button type="button" id="tab-btn-css" class="tab-kode-btn" onclick="gantiTabKanvas('css')">style.css</button>
+        <button type="button" id="tab-btn-js" class="tab-kode-btn" onclick="gantiTabKanvas('js')">script.js</button>
+      </div>
+
+      <!-- EDITOR KODE -->
+      <textarea id="editor-kanvas-input" class="editor-kanvas-textarea" spellcheck="false" autocapitalize="off" placeholder="Tulis kode HTML di sini..." oninput="simpanKodeOtomatis()"></textarea>
+
+      <!-- TOMBOL JALANKAN, SALIN & DOWNLOAD -->
+      <div class="toolbar-aksi-kanvas">
+        <button type="button" class="btn-kanvas btn-kanvas-run" onclick="jalankanKanvas()">▶ Jalankan &amp; Lihat Hasil</button>
+        <button type="button" id="btn-salin-tab" class="btn-kanvas btn-kanvas-salin" onclick="salinKodeTabAktif()">📋 Salin Tab Ini</button>
+        <button type="button" id="btn-salin-full" class="btn-kanvas btn-kanvas-salin" onclick="salinKodeLengkap()">📑 Salin Full HTML</button>
+        <button type="button" class="btn-kanvas btn-kanvas-download" onclick="downloadProyekHTML()">⬇️ Download .html</button>
+        <button type="button" class="btn-kanvas btn-kanvas-salin" onclick="downloadFileTabAktif()">💾 Unduh File Tab</button>
+      </div>
+
+      <!-- LIVE PREVIEW -->
+      <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px; color:var(--teks-sekunder);">Hasil Tampilan (Live Preview):</div>
+      <iframe id="iframe-preview-kanvas" class="frame-preview-kanvas" title="Hasil Proyek Kanvas"></iframe>
+
+      <!-- CONSOLE OUTPUT -->
+      <div class="console-kanvas-box">
+        <div class="console-kanvas-header">
+          <span>CONSOLE OUTPUT</span>
+          <button type="button" onclick="bersihkanConsoleKanvas()" style="background:none; border:none; color:#94a3b8; font-size:0.7rem; cursor:pointer;">Bersihkan</button>
+        </div>
+        <div id="isi-console-kanvas">Siap menjalankan kode...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL TAMBAH / EDIT PROYEK (+) -->
+  <div id="modal-proyek" class="modal-overlay" onclick="tutupModalJikaLuar(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="judul-modal-proyek">Buat Proyek Kanvas Baru</h3>
+        <button type="button" class="btn-tutup-modal" onclick="tutupModalProyek()">&times;</button>
+      </div>
+
+      <div class="field-modal">
+        <label for="input-nama-proyek">Nama Proyek *</label>
+        <input type="text" id="input-nama-proyek" placeholder="Misal: Portofolio Web, Kalkulator Mini...">
+      </div>
+
+      <div class="field-modal">
+        <label for="input-kategori-proyek">Jenis / Kategori Proyek</label>
+        <select id="input-kategori-proyek">
+          <option value="HTML + CSS + JS">HTML + CSS + JS (Lengkap)</option>
+          <option value="Desain HTML & CSS">Desain HTML &amp; CSS</option>
+          <option value="Aplikasi Mini JS">Aplikasi Mini JavaScript</option>
+          <option value="Eksperimen Bebas">Eksperimen Kanvas Bebas</option>
+        </select>
+      </div>
+
+      <div class="field-modal">
+        <label for="input-deskripsi-proyek">Deskripsi / Catatan Proyek (Opsional)</label>
+        <textarea id="input-deskripsi-proyek" rows="2" placeholder="Tulis tujuan atau detail singkat proyek ini..."></textarea>
+      </div>
+
+      <div id="grup-pilihan-template" class="field-modal">
+        <label for="input-template-proyek">Isi Awal Kanvas</label>
+        <select id="input-template-proyek">
+          <option value="kosong" selected>Kanvas Kosong (HTML, CSS &amp; JS Kosong)</option>
+          <option value="dasar">Kerangka HTML5 Dasar Siap Pakai</option>
+        </select>
+      </div>
+
+      <div class="modal-footer-btns">
+        <button type="button" onclick="tutupModalProyek()" style="background:var(--bg-sekunder); color:var(--teks); border:1px solid var(--garis);">Batal</button>
+        <button type="button" id="btn-submit-modal-proyek" onclick="simpanFormProyek()" style="background:var(--hijau); color:#ffffff;">Buat &amp; Buka Kanvas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGASI BAWAH (4 TAB: PROYEK DI SEBELAH KIRI MATERI) -->
+  <nav class="nav-bawah" aria-label="Navigasi Bawah">
+    <div class="nav-bawah-dalam">
+      <a href="proyek.html" class="nav-tab aktif">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><polyline points="9 9 6 12 9 15"/><polyline points="15 9 18 12 15 15"/></svg>
+        <span>Proyek</span>
+      </a>
+
+      <a href="kurikulum.html" class="nav-tab">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Materi</span>
+      </a>
+
+      <a href="index.html" class="nav-tab nav-tab-tengah">
+        <div class="lingkaran-beranda">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span>Beranda</span>
+      </a>
+
+      <a href="profil.html" class="nav-tab">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="data-modul.js"></script>
+  <script src="app.js"></script>
+  <script>
+    const KUNCI_PROYEK = "nation_daftar_proyek_v1";
+    let daftarProyek = [];
+    let idProyekAktif = null;
+    let tabAktif = "html";
+    let modeModal = "baru"; // "baru" atau "edit"
+
+    function muatDaftarProyek() {
+      try {
+        const data = JSON.parse(localStorage.getItem(KUNCI_PROYEK) || "[]");
+        daftarProyek = Array.isArray(data) ? data : [];
+      } catch (e) {
+        daftarProyek = [];
+      }
+    }
+
+    function simpanDaftarProyek() {
+      localStorage.setItem(KUNCI_PROYEK, JSON.stringify(daftarProyek));
+    }
+
+    function renderDaftarProyek() {
+      const wadah = document.getElementById("wadah-list-proyek");
+      if (daftarProyek.length === 0) {
+        wadah.innerHTML = `
+          <div class="kotak-kosong-proyek">
+            <div style="font-size:2rem; margin-bottom:6px;">&lt;/&gt;</div>
+            <strong style="color:var(--teks); display:block; margin-bottom:4px;">Belum Ada Proyek Kanvas</strong>
+            <p style="font-size:0.82rem; margin:0 0 12px;">Ketuk tombol <strong>+ Proyek</strong> di atas untuk membuat kanvas kosong HTML, CSS &amp; JavaScript pertamamu.</p>
+            <button type="button" class="btn-tambah-proyek" onclick="bukaModalProyekBaru()">
+              <span class="ikon-plus">+</span> Buat Proyek Pertama
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      wadah.innerHTML = daftarProyek.map(p => `
+        <div class="kartu-proyek-item">
+          <div class="kartu-proyek-top">
+            <div>
+              <h3>${escapeHTML(p.nama)}</h3>
+              <p class="deskripsi-proyek-teks">${escapeHTML(p.deskripsi || "Kanvas eksperimen HTML, CSS, dan JavaScript.")}</p>
+            </div>
+            <span class="tag-kategori-proyek">${escapeHTML(p.kategori)}</span>
+          </div>
+          <div class="meta-proyek-bawah">
+            <span class="waktu-proyek">Diubah: ${escapeHTML(p.waktuUbah || "Baru saja")}</span>
+            <div class="grup-aksi-kartu">
+              <button type="button" class="btn-mini-proyek btn-mini-hapus" onclick="hapusProyek('${p.id}')">Hapus</button>
+              <button type="button" class="btn-mini-proyek btn-mini-buka" onclick="bukaWorkspaceProyek('${p.id}')">Buka Kanvas</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function bukaModalProyekBaru() {
+      modeModal = "baru";
+      document.getElementById("judul-modal-proyek").textContent = "Buat Proyek Kanvas Baru";
+      document.getElementById("btn-submit-modal-proyek").textContent = "Buat & Buka Kanvas";
+      document.getElementById("grup-pilihan-template").style.display = "flex";
+
+      document.getElementById("input-nama-proyek").value = "";
+      document.getElementById("input-kategori-proyek").value = "HTML + CSS + JS";
+      document.getElementById("input-deskripsi-proyek").value = "";
+      document.getElementById("input-template-proyek").value = "kosong";
+
+      document.getElementById("modal-proyek").classList.add("aktif");
+      setTimeout(() => document.getElementById("input-nama-proyek").focus(), 100);
+    }
+
+    function bukaModalEditDetail() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+
+      modeModal = "edit";
+      document.getElementById("judul-modal-proyek").textContent = "Edit Detail Proyek";
+      document.getElementById("btn-submit-modal-proyek").textContent = "Simpan Perubahan";
+      document.getElementById("grup-pilihan-template").style.display = "none";
+
+      document.getElementById("input-nama-proyek").value = proyek.nama;
+      document.getElementById("input-kategori-proyek").value = proyek.kategori;
+      document.getElementById("input-deskripsi-proyek").value = proyek.deskripsi || "";
+
+      document.getElementById("modal-proyek").classList.add("aktif");
+    }
+
+    function tutupModalProyek() {
+      document.getElementById("modal-proyek").classList.remove("aktif");
+    }
+
+    function tutupModalJikaLuar(e) {
+      if (e.target.id === "modal-proyek") tutupModalProyek();
+    }
+
+    function formatWaktuSekarang() {
+      const d = new Date();
+      const jam = String(d.getHours()).padStart(2, "0");
+      const mnt = String(d.getMinutes()).padStart(2, "0");
+      return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ${jam}:${mnt}`;
+    }
+
+    function simpanFormProyek() {
+      const nama = document.getElementById("input-nama-proyek").value.trim();
+      if (!nama) {
+        alert("Isi nama proyek terlebih dahulu!");
+        return;
+      }
+      const kategori = document.getElementById("input-kategori-proyek").value;
+      const deskripsi = document.getElementById("input-deskripsi-proyek").value.trim();
+
+      if (modeModal === "baru") {
+        const template = document.getElementById("input-template-proyek").value;
+        const htmlAwal = template === "dasar"
+          ? `<h1>Halo dari ${nama}!</h1>\n<p>Mulai tulis kode HTML, CSS, dan JavaScript di kanvas ini.</p>`
+          : ``;
+        const cssAwal = template === "dasar"
+          ? `body {\n  font-family: sans-serif;\n  padding: 16px;\n}`
+          : ``;
+
+        const proyekBaru = {
+          id: "prj_" + Date.now(),
+          nama,
+          kategori,
+          deskripsi,
+          html: htmlAwal,
+          css: cssAwal,
+          js: "",
+          waktuUbah: formatWaktuSekarang()
+        };
+        daftarProyek.unshift(proyekBaru);
+        simpanDaftarProyek();
+        tutupModalProyek();
+        bukaWorkspaceProyek(proyekBaru.id);
+      } else {
+        const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+        if (proyek) {
+          proyek.nama = nama;
+          proyek.kategori = kategori;
+          proyek.deskripsi = deskripsi;
+          proyek.waktuUbah = formatWaktuSekarang();
+          simpanDaftarProyek();
+          perbaruiHeaderKanvas(proyek);
+        }
+        tutupModalProyek();
+      }
+    }
+
+    function hapusProyek(id) {
+      if (!confirm("Hapus proyek kanvas ini secara permanen?")) return;
+      daftarProyek = daftarProyek.filter(p => p.id !== id);
+      simpanDaftarProyek();
+      renderDaftarProyek();
+    }
+
+    function perbaruiHeaderKanvas(proyek) {
+      document.getElementById("judul-proyek-aktif").textContent = proyek.nama;
+      document.getElementById("kategori-proyek-aktif").textContent = proyek.kategori;
+      document.getElementById("deskripsi-proyek-aktif").textContent = proyek.deskripsi || "";
+    }
+
+    function bukaWorkspaceProyek(id) {
+      const proyek = daftarProyek.find(p => p.id === id);
+      if (!proyek) return;
+
+      idProyekAktif = id;
+      perbaruiHeaderKanvas(proyek);
+
+      document.getElementById("view-daftar-proyek").style.display = "none";
+      document.getElementById("view-kanvas-editor").style.display = "block";
+
+      gantiTabKanvas("html");
+      jalankanKanvas();
+    }
+
+    function kembaliKeDaftarProyek() {
+      idProyekAktif = null;
+      document.getElementById("view-kanvas-editor").style.display = "none";
+      document.getElementById("view-daftar-proyek").style.display = "block";
+      renderDaftarProyek();
+    }
+
+    function gantiTabKanvas(tab) {
+      tabAktif = tab;
+      ["html", "css", "js"].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).classList.toggle("aktif", t === tab);
+      });
+
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      const editor = document.getElementById("editor-kanvas-input");
+      if (!proyek) return;
+
+      editor.value = proyek[tab] || "";
+      const placeholderMap = {
+        html: "Kanvas HTML kosong — tulis tag HTML di sini (contoh: <h1>Halo!</h1>)...",
+        css: "Kanvas CSS kosong — tulis aturan gaya CSS di sini (contoh: body { color: blue; })...",
+        js: "Kanvas JavaScript kosong — tulis logika JS atau console.log() di sini..."
+      };
+      editor.placeholder = placeholderMap[tab];
+    }
+
+    function simpanKodeOtomatis() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+
+      proyek[tabAktif] = document.getElementById("editor-kanvas-input").value;
+      proyek.waktuUbah = formatWaktuSekarang();
+      simpanDaftarProyek();
+
+      const status = document.getElementById("status-autosave");
+      status.textContent = "✓ Tersimpan otomatis";
+    }
+
+    function bersihkanConsoleKanvas() {
+      document.getElementById("isi-console-kanvas").innerHTML = "Console dibersihkan.";
+    }
+
+    function jalankanKanvas() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+
+      const consoleEl = document.getElementById("isi-console-kanvas");
+      consoleEl.innerHTML = "";
+
+      const iframe = document.getElementById("iframe-preview-kanvas");
+      const dokumenLengkap = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <style>${proyek.css || ""}</style>
+</head>
+<body>
+  ${proyek.html || ""}
+  <script>
+    (function() {
+      const kirimLog = (tipe, args) => {
+        window.parent.postMessage({
+          sumber: "nation-kanvas-console",
+          tipe: tipe,
+          pesan: Array.from(args).map(a => typeof a === "object" ? JSON.stringify(a) : String(a)).join(" ")
+        }, "*");
+      };
+      console.log = function() { kirimLog("log", arguments); };
+      console.error = function() { kirimLog("error", arguments); };
+      window.onerror = function(msg, url, line) {
+        kirimLog("error", ["Error (baris " + line + "): " + msg]);
+      };
+    })();
+  <\/script>
+  <script>
+    ${proyek.js || ""}
+  <\/script>
+</body>
+</html>`;
+
+      iframe.srcdoc = dokumenLengkap;
+      setTimeout(() => {
+        if (consoleEl.innerHTML === "") {
+          consoleEl.innerHTML = "<span style='color:#64748b;'>Program dijalankan (tidak ada output console.log).</span>";
+        }
+      }, 250);
+    }
+
+    window.addEventListener("message", (event) => {
+      if (event.data && event.data.sumber === "nation-kanvas-console") {
+        const consoleEl = document.getElementById("isi-console-kanvas");
+        const warna = event.data.tipe === "error" ? "#f87171" : "#38bdf8";
+        const baris = document.createElement("div");
+        baris.style.color = warna;
+        baris.style.marginBottom = "3px";
+        baris.textContent = "> " + event.data.pesan;
+        consoleEl.appendChild(baris);
+      }
+    });
+
+    function buatBundelHTMLProyek(proyek) {
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHTML(proyek.nama)}</title>
+  <style>
+${proyek.css || ""}
+  </style>
+</head>
+<body>
+${proyek.html || ""}
+  <script>
+${proyek.js || ""}
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function salinKodeTabAktif() {
+      const teks = document.getElementById("editor-kanvas-input").value;
+      navigator.clipboard.writeText(teks).then(() => {
+        const btn = document.getElementById("btn-salin-tab");
+        const labelAsli = btn.textContent;
+        btn.textContent = "✓ Kode Tab Disalin!";
+        setTimeout(() => { btn.textContent = labelAsli; }, 2000);
+      });
+    }
+
+    function salinKodeLengkap() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+      const bundel = buatBundelHTMLProyek(proyek);
+      navigator.clipboard.writeText(bundel).then(() => {
+        const btn = document.getElementById("btn-salin-full");
+        const labelAsli = btn.textContent;
+        btn.textContent = "✓ Full HTML Disalin!";
+        setTimeout(() => { btn.textContent = labelAsli; }, 2000);
+      });
+    }
+
+    function unduhTeksSebagaiFile(namaFile, isiTeks, tipeMime) {
+      const blob = new Blob([isiTeks], { type: tipeMime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = namaFile;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadProyekHTML() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+      const namaAman = proyek.nama.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "proyek-kanvas";
+      const bundel = buatBundelHTMLProyek(proyek);
+      unduhTeksSebagaiFile(`${namaAman}.html`, bundel, "text/html;charset=utf-8");
+    }
+
+    function downloadFileTabAktif() {
+      const proyek = daftarProyek.find(p => p.id === idProyekAktif);
+      if (!proyek) return;
+      const namaMap = { html: "index.html", css: "style.css", js: "script.js" };
+      const mimeMap = { html: "text/html", css: "text/css", js: "application/javascript" };
+      unduhTeksSebagaiFile(namaMap[tabAktif], proyek[tabAktif] || "", `${mimeMap[tabAktif]};charset=utf-8`);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      muatDaftarProyek();
+      renderDaftarProyek();
+    });
+  </script>
+</body>
+</html>
