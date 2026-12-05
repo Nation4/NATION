@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Pelajar — NATION CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header" style="padding-bottom: 54px;">
+    <div class="header-dalam">
+      <div class="aksi-kanan-atas">
+        <span class="sapaan-kecil">Kartu Pelajar Digital</span>
+        <div class="grup-ikon-atas">
+          <button type="button" id="ikon-tema-atas" class="btn-ikon-atas" onclick="toggleTemaCepat()" title="Ganti Mode Gelap/Terang"></button>
+          <button type="button" class="btn-ikon-atas btn-ikon-setting" onclick="bukaPengaturan()" title="Pengaturan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="judul-tengah-wrap">
+        <h1 class="judul-utama-app">PROFIL <span>SAYA</span></h1>
+        <div class="ticker-wrap">
+          <div class="ticker-gerak">
+            Pantau Progres HTML &amp; CSS • Kumpulkan Streak Belajar Harian •
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wadah-app">
+    <!-- KARTU IDENTITAS MENGAMBANG -->
+    <section class="kartu-mengambang" style="text-align:center;">
+      <div style="width:74px; height:74px; border-radius:50%; margin:0 auto 10px; background:linear-gradient(135deg, var(--hijau), var(--biru)); color:white; display:flex; align-items:center; justify-content:center; font-size:1.8rem; font-weight:800;">
+        <span id="inisial-profil">P</span>
+      </div>
+      <h2 id="tampil-nama" style="font-size:1.2rem; font-weight:800;">Pelajar Koding</h2>
+      <p id="tampil-kelas" style="font-size:0.85rem; color:var(--teks-redup); margin-bottom:14px;">SMP • Web Pemula</p>
+
+      <div class="ringkasan-dua-kolom" style="border-bottom:none; padding-bottom:0; margin-bottom:0;">
+        <div class="kolom-stat">
+          <div class="stat-label">Modul Tuntas</div>
+          <div id="profil-modul" class="stat-angka">0 / 10</div>
+        </div>
+        <div class="kolom-stat">
+          <div class="stat-label">Streak Aktif</div>
+          <div id="profil-streak" class="stat-angka">1 Hari</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM UBAH NAMA & TARGET (SIMPAN LOKAL DI HP) -->
+    <section class="kartu-seksi">
+      <div class="seksi-header">
+        <h2 class="seksi-judul">Edit Identitas Belajar</h2>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Nama Panggilan</label>
+        <input type="text" id="input-nama" class="input-cari" style="margin-bottom:0;" placeholder="Masukkan namamu...">
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:4px;">Status / Kelas</label>
+        <input type="text" id="input-kelas" class="input-cari" style="margin-bottom:0;" placeholder="Contoh: Siswa SMP Kelas 7">
+      </div>
+
+      <button type="button" class="btn-aksi" style="width:100%;" onclick="simpanProfil()">Simpan Perubahan Profil</button>
+    </section>
+  </main>
+
+  <!-- NAVIGASI BAWAH: KIRI (MATERI) | TENGAH (BERANDA) | KANAN (PROFIL AKTIF) -->
+  <nav class="nav-bawah" aria-label="Navigasi Bawah">
+    <div class="nav-bawah-dalam">
+      <a href="kurikulum.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Materi</span>
+      </a>
+
+      <a href="index.html" class="nav-tab nav-tab-tengah">
+        <div class="lingkaran-beranda">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span>Beranda</span>
+      </a>
+
+      <a href="profil.html" class="nav-tab aktif">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="app.js"></script>
+  <script>
+    function muatDataProfil() {
+      const p = ambilProfil();
+      document.getElementById("tampil-nama").textContent = p.nama;
+      document.getElementById("tampil-kelas").textContent = p.kelas;
+      document.getElementById("inisial-profil").textContent = p.nama.charAt(0).toUpperCase();
+      document.getElementById("input-nama").value = p.nama;
+      document.getElementById("input-kelas").value = p.kelas;
+      document.getElementById("profil-modul").textContent = `${ambilModulSelesai().length} / 10`;
+      document.getElementById("profil-streak").textContent = `${ambilStreak()} Hari`;
+    }
+
+    function simpanProfil() {
+      const nama = document.getElementById("input-nama").value.trim() || "Pelajar Koding";
+      const kelas = document.getElementById("input-kelas").value.trim() || "SMP • Web Pemula";
+      localStorage.setItem("nation_nama", nama);
+      localStorage.setItem("nation_kelas", kelas);
+      muatDataProfil();
+      alert("Profil berhasil disimpan!");
+    }
+
+    document.addEventListener("DOMContentLoaded", muatDataProfil);
+  </script>
+</body>
+</html>
