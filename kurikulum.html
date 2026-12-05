@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurikulum Materi — NATION CODE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER LENGKUNG SINKRON -->
+  <header class="app-header" style="padding-bottom: 48px;">
+    <div class="header-dalam">
+      <div class="aksi-kanan-atas">
+        <span class="sapaan-kecil">Kurikulum Terstruktur</span>
+        <div class="grup-ikon-atas">
+          <button type="button" id="ikon-tema-atas" class="btn-ikon-atas" onclick="toggleTemaCepat()" title="Ganti Mode Gelap/Terang"></button>
+          <button type="button" class="btn-ikon-atas btn-ikon-setting" onclick="bukaPengaturan()" title="Pengaturan">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="judul-tengah-wrap">
+        <h1 class="judul-utama-app">DAFTAR <span>MATERI</span></h1>
+        <div class="ticker-wrap">
+          <div class="ticker-gerak">
+            Modul 1–5: HTML5 &nbsp;•&nbsp; Modul 6–10: CSS3 &nbsp;•&nbsp; Modul 11–15: JavaScript &nbsp;•&nbsp; Praktik Langsung &amp; Kuis Otomatis &nbsp;•&nbsp;
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wadah-app" style="margin-top: -28px;">
+    <!-- KARTU PROGRESS BAR -->
+    <section class="kartu-seksi" style="margin-bottom: 14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:0.9rem;">Progres Belajar Kamu</strong>
+        <span id="teks-persen" style="font-weight:800; color:var(--hijau); font-size:0.9rem;">0%</span>
+      </div>
+      <div style="width:100%; height:10px; background:var(--bg-sekunder); border-radius:999px; overflow:hidden; border:1px solid var(--garis);">
+        <div id="isi-progress" style="width:0%; height:100%; background:linear-gradient(90deg, var(--hijau), var(--biru)); transition:width 0.4s ease;"></div>
+      </div>
+    </section>
+
+    <!-- PENCARIAN & FILTER KATEGORI -->
+    <input type="search" id="kotak-cari" class="input-cari" placeholder="Cari judul modul (misal: Flexbox, Variabel, DOM)..." oninput="renderModul()">
+
+    <div class="filter-bar">
+      <button type="button" class="tab-filter aktif" data-kat="SEMUA" onclick="pilihFilter('SEMUA', this)">Semua (15)</button>
+      <button type="button" class="tab-filter" data-kat="HTML" onclick="pilihFilter('HTML', this)">HTML (5)</button>
+      <button type="button" class="tab-filter" data-kat="CSS" onclick="pilihFilter('CSS', this)">CSS (5)</button>
+      <button type="button" class="tab-filter" data-kat="JS" onclick="pilihFilter('JS', this)">JavaScript (5)</button>
+      <a href="modul.html?mode=tantangan" class="tab-filter" style="text-decoration:none; color:var(--biru);">⚡ Lab Cari Bug</a>
+    </div>
+
+    <!-- DAFTAR KARTU MODUL DENGAN IKON -->
+    <div id="wadah-daftar-modul"></div>
+  </main>
+
+  <!-- NAVIGASI BAWAH -->
+  <nav class="nav-bawah" aria-label="Navigasi Bawah">
+    <div class="nav-bawah-dalam">
+      <a href="kurikulum.html" class="nav-tab aktif">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Materi</span>
+      </a>
+
+      <a href="index.html" class="nav-tab nav-tab-tengah">
+        <div class="lingkaran-beranda">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <span>Beranda</span>
+      </a>
+
+      <a href="profil.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Profil</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="data-modul.js"></script>
+  <script src="app.js"></script>
+  <script>
+    let filterAktif = "SEMUA";
+
+    function pilihFilter(kat, el) {
+      filterAktif = kat;
+      document.querySelectorAll(".tab-filter").forEach(b => b.classList.remove("aktif"));
+      if (el) el.classList.add("aktif");
+      renderModul();
+    }
+
+    function renderModul() {
+      const wadah = document.getElementById("wadah-daftar-modul");
+      const kataKunci = document.getElementById("kotak-cari").value.toLowerCase();
+      const selesai = ambilModulSelesai();
+
+      if (typeof DAFTAR_MODUL === "undefined") {
+        wadah.innerHTML = `<p style="text-align:center; padding:20px;">Memuat data modul...</p>`;
+        return;
+      }
+
+      const persen = Math.round((selesai.length / DAFTAR_MODUL.length) * 100);
+      document.getElementById("teks-persen").textContent = `${selesai.length}/${DAFTAR_MODUL.length} (${persen}%)`;
+      document.getElementById("isi-progress").style.width = persen + "%";
+
+      const hasil = DAFTAR_MODUL.filter(m => {
+        const cocokKat = filterAktif === "SEMUA" || m.kategori.toUpperCase() === filterAktif;
+        const cocokTeks = m.judul.toLowerCase().includes(kataKunci);
+        return cocokKat && cocokTeks;
+      });
+
+      wadah.innerHTML = hasil.map(m => {
+        const ikon = buatIkonKategori(m.kategori);
+        const sudah = selesai.includes(m.id);
+        return `
+          <a href="modul.html?id=${m.id}" class="kartu-modul">
+            <div class="ikon-modul-box ${ikon.kelas}">
+              ${ikon.svg}
+              <span>${ikon.label}</span>
+            </div>
+            <div class="info-modul">
+              <h3>Modul ${m.id}: ${m.judul}</h3>
+              <p>Materi ${m.kategori} • Estimasi ${m.durasi}</p>
+            </div>
+            <span class="badge-status ${sudah ? 'selesai' : ''}">${sudah ? '✓ Selesai' : 'Mulai'}</span>
+          </a>
+        `;
+      }).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const katURL = params.get("filter");
+      if (katURL) {
+        const tombol = document.querySelector(`.tab-filter[data-kat="${katURL.toUpperCase()}"]`);
+        pilihFilter(katURL.toUpperCase(), tombol);
+      } else {
+        renderModul();
+      }
+    });
+  </script>
+</body>
+</html>
