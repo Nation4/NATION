@@ -1,0 +1,640 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  --hijau: #04AA6D;
+  --hijau-tua: #038857;
+  --hijau-lembut: #ECFDF5;
+  --biru: #0284C7;
+  --biru-tua: #0369A1;
+  --biru-lembut: #E0F2FE;
+  --kuning-setting: #FACC15;
+
+  --bg-halaman: #F1F5F9;
+  --bg-kartu: #FFFFFF;
+  --bg-sekunder: #F8FAFC;
+  --garis: #E2E8F0;
+  --teks-utama: #0F172A;
+  --teks-redup: #64748B;
+  --bayangan: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --ukuran-teks: 15px;
+}
+
+body.dark-mode {
+  --hijau: #10B981;
+  --hijau-tua: #059669;
+  --hijau-lembut: #064E3B;
+  --biru: #38BDF8;
+  --biru-tua: #0284C7;
+  --biru-lembut: #0C4A6E;
+
+  --bg-halaman: #0B1120;
+  --bg-kartu: #1E293B;
+  --bg-sekunder: #0F172A;
+  --garis: #334155;
+  --teks-utama: #F8FAFC;
+  --teks-redup: #94A3B8;
+  --bayangan: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-halaman);
+  color: var(--teks-utama);
+  font-size: var(--ukuran-teks);
+  line-height: 1.55;
+  padding-bottom: 92px; /* Ruang aman untuk navigasi bawah */
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* =========================================================
+   1. HEADER LENGKUNG + POJOK KANAN ATAS + JUDUL TENGAH
+   ========================================================= */
+.app-header {
+  background: linear-gradient(135deg, #065F46 0%, #0284C7 100%);
+  color: #FFFFFF;
+  padding: 14px 16px 64px;
+  border-bottom-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+  position: relative;
+}
+
+.header-dalam {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Baris Pojok Kanan Atas: Mode Gelap/Terang & Pengaturan Kuning */
+.aksi-kanan-atas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.sapaan-kecil {
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.grup-ikon-atas {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-ikon-atas {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: transform 0.15s ease, background 0.2s;
+}
+
+.btn-ikon-atas:active {
+  transform: scale(0.92);
+}
+
+/* Tombol Pengaturan Kuning Cerah ala Referensi */
+.btn-ikon-setting {
+  background: var(--kuning-setting);
+  color: #1E293B;
+  box-shadow: 0 3px 10px rgba(250, 204, 21, 0.4);
+  position: relative;
+}
+
+.btn-ikon-setting::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  background: #EF4444;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+/* Judul Utama di Tengah Atas */
+.judul-tengah-wrap {
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.judul-utama-app {
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.judul-utama-app span {
+  color: #A7F3D0;
+}
+
+/* Teks Berjalan di Bawah Judul */
+.ticker-wrap {
+  max-width: 440px;
+  margin: 8px auto 0;
+  background: rgba(15, 23, 42, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 5px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-gerak {
+  display: inline-block;
+  padding-left: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #E0F2FE;
+  animation: jalanTeks 14s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-gerak {
+  animation-play-state: paused;
+}
+
+@keyframes jalanTeks {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* =========================================================
+   2. WADAH UTAMA & KARTU MENGAMBANG (FLOATING CARD)
+   ========================================================= */
+.wadah-app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.kartu-mengambang {
+  background-color: var(--bg-kartu);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  box-shadow: var(--bayangan);
+  margin-top: -46px;
+  padding: 16px;
+  margin-bottom: 18px;
+  animation: munculHalus 0.35s ease;
+}
+
+.ringkasan-dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--garis);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.kolom-stat {
+  padding: 0 8px;
+}
+
+.kolom-stat:first-child {
+  border-right: 1px solid var(--garis);
+}
+
+.kolom-stat:last-child {
+  padding-left: 14px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--teks-redup);
+  font-weight: 600;
+}
+
+.stat-angka {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--teks-utama);
+  margin: 2px 0;
+}
+
+.stat-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--biru);
+  text-decoration: none;
+}
+
+/* 3 Tombol Aksi Cepat di Dalam Kartu Mengambang */
+.aksi-cepat-tiga {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.item-cepat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--teks-utama);
+  font-weight: 700;
+  font-size: 0.84rem;
+  background: var(--bg-sekunder);
+  border: 1px solid var(--garis);
+  transition: transform 0.15s, border-color 0.2s;
+}
+
+.item-cepat:hover {
+  border-color: var(--hijau);
+  transform: translateY(-2px);
+}
+
+.bulat-mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--biru-lembut);
+  color: var(--biru);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Bar Pengumuman Pill */
+.bar-info-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-sekunder);
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+  color: var(--teks-redup);
+  text-decoration: none;
+}
+
+/* =========================================================
+   3. KARTU SEKSI & GRID IKON BULAT ALA REFERENSI
+   ========================================================= */
+.kartu-seksi {
+  background-color: var(--bg-kartu);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+  box-shadow: var(--bayangan);
+  padding: 16px;
+  margin-bottom: 16px;
+  animation: munculHalus 0.45s ease;
+}
+
+.seksi-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.seksi-judul {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.pill-kanan {
+  background: var(--biru-lembut);
+  color: var(--biru);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.grid-ikon-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px 8px;
+  text-align: center;
+}
+
+.menu-bulat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--teks-utama);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: transform 0.18s ease;
+}
+
+.menu-bulat-item:hover {
+  transform: translateY(-3px);
+}
+
+.lingkaran-ikon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-sekunder);
+  border: 1px solid var(--garis);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================================================
+   4. DAFTAR MODUL DENGAN IKON TEKNOLOGI (HTML / CSS / JS)
+   ========================================================= */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 2px;
+}
+
+.tab-filter {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--garis);
+  background: var(--bg-kartu);
+  color: var(--teks-utama);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab-filter.aktif {
+  background: var(--hijau);
+  color: #FFFFFF;
+  border-color: var(--hijau);
+}
+
+.input-cari {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--garis);
+  background: var(--bg-kartu);
+  color: var(--teks-utama);
+  font-family: inherit;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.kartu-modul {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-kartu);
+  border: 1px solid var(--garis);
+  border-radius: 14px;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  text-decoration: none;
+  color: var(--teks-utama);
+  box-shadow: var(--bayangan);
+  transition: transform 0.16s ease, border-color 0.2s;
+  animation: munculHalus 0.35s ease;
+}
+
+.kartu-modul:hover {
+  transform: translateY(-2px);
+  border-color: var(--biru);
+}
+
+.ikon-modul-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.ikon-html {
+  background: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FDBA74;
+}
+
+.ikon-css {
+  background: #EFF6FF;
+  color: #0284C7;
+  border: 1px solid #7DD3FC;
+}
+
+.ikon-js {
+  background: #FEFCE8;
+  color: #CA8A04;
+  border: 1px solid #FDE047;
+}
+
+body.dark-mode .ikon-html { background: #431407; border-color: #9A3412; }
+body.dark-mode .ikon-css { background: #0C4A6E; border-color: #0369A1; }
+body.dark-mode .ikon-js { background: #422006; border-color: #854D0E; }
+
+.info-modul {
+  flex: 1;
+  min-width: 0;
+}
+
+.info-modul h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.info-modul p {
+  font-size: 0.78rem;
+  color: var(--teks-redup);
+}
+
+.badge-status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-sekunder);
+  color: var(--teks-redup);
+  border: 1px solid var(--garis);
+  white-space: nowrap;
+}
+
+.badge-status.selesai {
+  background: var(--hijau-lembut);
+  color: var(--hijau);
+  border-color: var(--hijau);
+}
+
+/* =========================================================
+   5. NAVIGASI BAWAH (MATERI | BERANDA TENGAH | PROFIL)
+   ========================================================= */
+.nav-bawah {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-kartu);
+  border-top: 1px solid var(--garis);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.06);
+  z-index: 150;
+  padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+}
+
+.nav-bawah-dalam {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: end;
+  text-align: center;
+}
+
+.nav-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--teks-redup);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 0;
+  transition: color 0.2s, transform 0.15s;
+}
+
+.nav-tab.aktif {
+  color: var(--biru);
+}
+
+/* Tombol Tengah Beranda Menonjol */
+.nav-tab-tengah .lingkaran-beranda {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--hijau), var(--biru));
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -22px;
+  box-shadow: 0 4px 14px rgba(4, 170, 109, 0.38);
+  border: 3px solid var(--bg-kartu);
+  transition: transform 0.2s ease;
+}
+
+.nav-tab-tengah.aktif .lingkaran-beranda {
+  animation: denyutHalus 2.5s infinite;
+}
+
+.nav-tab-tengah.aktif {
+  color: var(--hijau);
+}
+
+@keyframes munculHalus {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes denyutHalus {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* =========================================================
+   6. TOMBOL UMUM & MODAL PENGATURAN
+   ========================================================= */
+.btn-aksi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--hijau);
+  color: #FFFFFF;
+}
+
+.btn-aksi.biru { background: var(--biru); }
+
+.modal-latar {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 300;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-latar.buka { display: flex; }
+
+.modal-kotak {
+  background: var(--bg-kartu);
+  color: var(--teks-utama);
+  border: 1px solid var(--garis);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.pilih-grup {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.pilih-btn {
+  flex: 1;
+  padding: 9px;
+  border-radius: 10px;
+  border: 1px solid var(--garis);
+  background: var(--bg-sekunder);
+  color: var(--teks-utama);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pilih-btn.aktif {
+  background: var(--hijau);
+  color: #FFFFFF;
+  border-color: var(--hijau);
+}
